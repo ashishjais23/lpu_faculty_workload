@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Faculty Workload Planner</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main id="login" class="login">
+    <header class="intro">
+      <span class="mark">FW</span>
+      <p class="eyebrow">Lovely professional university</p>
+      <h1>Faculty Workload Planner</h1>
+      <p>Manage teaching workloads, weekly classes and substitute coverage.</p>
+    </header>
+    <section class="access" aria-label="Login portals">
+      <div class="tabs">
+        <button id="admin-tab" type="button" aria-pressed="true">Administrator</button>
+        <button id="teacher-tab" type="button" aria-pressed="false">Teacher</button>
+      </div>
+      <form id="admin-login">
+        <h2>Administrator login</h2>
+        <label>Username <input name="user" required autocomplete="username"></label>
+        <label>Password <input name="password" type="password" required autocomplete="current-password"></label>
+        <button>Sign in as administrator</button>
+        <p class="hint">Demo account <code>admin</code> / <code>admin123</code></p>
+      </form>
+      <form id="teacher-login" hidden>
+        <h2>Teacher login</h2>
+        <label>Faculty ID <input name="user" required autocomplete="username"></label>
+        <label>Password <input name="password" type="password" required autocomplete="current-password"></label>
+        <button>Sign in as teacher</button>
+        <p class="hint">Demo IDs <code>F001</code>–<code>F005</code>. Password <code>teach 123</code>.</p>
+      </form>
+      <p id="login-error" class="error" role="alert"></p>
+    </section>
+  </main>
+
+  <div id="app" hidden>
+    <aside>
+      <div class="brand"><span class="mark">FW</span><strong>Workload Planner</strong></div>
+      <p id="role" class="sidebar-role"></p>
+      <nav id="nav" aria-label="Dashboard navigation"></nav>
+      <button id="logout" type="button">Sign out</button>
+    </aside>
+    <main id="workspace">
+      <header class="top"><div><p id="context" class="eyebrow"></p><h1 id="heading" tabindex="-1"></h1></div><span id="today"></span></header>
+      <p id="notice" role="status" hidden></p>
+
+      <section id="overview" class="page">
+        <div id="stats" class="stats"></div>
+        <div class="panel"><h2>Classes needing a substitute today</h2><div id="needs-cover"></div></div>
+        <div class="panel"><h2>Approved leave &amp; substitutes</h2><div id="overview-approved"></div></div>
+        <button type="button" class="secondary" data-page="leaves">Open leave &amp; substitutes</button>
+      </section>
+
+      <section id="faculty" class="page">
+        <form id="faculty-form" class="panel">
+          <h2>Faculty record</h2>
+          <div class="fields">
+            <label>Full name <input name="name" required minlength="2" maxlength="70"></label>
+            <label>Faculty ID <input name="id" required pattern="[A-Za-z0-9\-]{2,15}"></label>
+            <label>Department <input name="department" required maxlength="60"></label>
+            <label>Email <input name="email" type="email" required maxlength="100"></label>
+            <label>Maximum lectures per week <input name="limit" type="number" min="1" max="40" required></label>
+            <label>Subject expertise (course codes) <input name="skills" placeholder="CSE326, INT108" maxlength="200"></label>
+            <label>Demo password <input name="password" type="password" required minlength="4" maxlength="40" autocomplete="new-password"></label>
+          </div>
+          <div class="actions"><button>Save faculty</button><button type="reset" class="secondary">Clear form</button></div>
+        </form>
+        <div class="panel">
+          <h2>Faculty directory</h2>
+          <label class="filter">Search by name or ID <input id="faculty-search" type="search"></label>
+          <div id="faculty-list"></div>
+        </div>
+      </section>
+
+      <section id="allocations" class="page">
+        <form id="allocations-form" class="panel">
+          <h2>Class allocation</h2>
+          <div class="fields">
+            <label>Faculty <select name="teacher" id="allocation-teacher" required></select></label>
+            <label>Course <select name="course" id="allocation-course" required></select></label>
+            <label>Semester <select name="semester" class="semesters" required></select></label>
+            <label>Responsibility
+              <select name="responsibility">
+                <option>Teaching</option><option>Laboratory</option>
+                <option>Project Supervision</option><option>Other Academic Responsibility</option>
+              </select>
+            </label>
+            <label>Section / batch <select name="section" id="allocation-section" required></select></label>
+            <label>Day <select name="day" class="days" required></select></label>
+            <label>Period <select name="period" class="periods"></select></label>
+            <label>Room (Block 27) <select name="room" id="allocation-room"></select></label>
+          </div>
+          <p id="allocation-preview" class="hint"></p>
+          <div class="actions"><button>Save allocation</button><button type="reset" class="secondary">Clear form</button></div>
+        </form>
+        <div class="panel"><h2>Recorded allocations</h2><div id="allocation-list"></div></div>
+      </section>
+
+      <section id="timetable" class="page">
+        <div class="panel">
+          <div class="fields filters">
+            <label>Week containing <input id="week-date" type="date"></label>
+            <label>Teacher <select id="filter-teacher"></select></label>
+            <label>Day <select id="filter-day" class="days"></select></label>
+            <label>Department <select id="filter-department"></select></label>
+          </div>
+          <div id="weekly"></div>
+        </div>
+      </section>
+
+      <section id="leaves" class="page">
+        <div class="panel"><h2>Pending leave requests</h2><div id="pending"></div></div>
+        <div id="review" class="panel" hidden></div>
+        <div class="panel"><h2>Approved leave and substitute history</h2><div id="approved"></div></div>
+        <div class="panel"><h2>Rejected leave requests</h2><div id="rejected"></div></div>
+        <div class="panel">
+          <h2>Available faculty</h2>
+          <div class="fields filters">
+            <label>Date <input id="available-date" type="date"></label>
+            <label>Period <select id="available-period" class="periods"></select></label>
+          </div>
+          <div id="available"></div>
+        </div>
+      </section>
+
+      <section id="reports" class="page">
+        <div class="panel">
+          <h2>Faculty workload summary</h2>
+          <p class="hint">Each scheduled period counts as one lecture.</p>
+          <div class="fields filters">
+            <label>Week containing <input id="report-date" type="date"></label>
+            <label>Workload status
+              <select id="report-filter"><option value="">All staff</option><option>Within limit</option><option>Limit exceeded</option></select>
+            </label>
+          </div>
+          <div id="report-list"></div>
+        </div>
+      </section>
+
+      <section id="personal" class="page">
+        <div class="panel" id="profile"></div>
+        <div class="panel">
+          <label class="filter">Week containing <input id="teacher-week" type="date"></label>
+          <div id="teacher-weekly"></div>
+        </div>
+      </section>
+
+      <section id="workload" class="page">
+        <div class="panel">
+          <label class="filter">Week containing <input id="workload-date" type="date"></label>
+          <div class="stats" id="teacher-stats"></div>
+          <p class="hint">Approved cover counts toward the substitute’s weekly lectures.</p>
+        </div>
+      </section>
+
+      <section id="requests" class="page">
+        <form id="leave-form" class="panel">
+          <h2>Request leave</h2>
+          <label>Leave date <input name="date" id="leave-date" type="date" required></label>
+          <fieldset><legend>Affected class periods</legend><div id="leave-periods"></div></fieldset>
+          <label>Reason <textarea name="reason" rows="3" required maxlength="300"></textarea></label>
+          <button>Submit leave request</button>
+        </form>
+        <div class="panel"><h2>My leave requests</h2><div id="my-requests"></div></div>
+      </section>
+    </main>
+  </div>
+  <footer class="site-footer">Faculty Workload Planner &middot; CSE326 &middot; Lovely Professional University</footer>
+</body>
+</html>
