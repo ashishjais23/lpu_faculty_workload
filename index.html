@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <!-- Basic document settings and external project files. -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Faculty Workload Planner</title>
@@ -8,6 +9,7 @@
   <script src="script.js" defer></script>
 </head>
 <body>
+  <!-- Login portal shown before a user signs in. -->
   <main id="login" class="login">
     <header class="intro">
       <span class="mark">FW</span>
@@ -38,6 +40,7 @@
     </section>
   </main>
 
+  <!-- Main application shell; JavaScript reveals it after successful login. -->
   <div id="app" hidden>
     <aside>
       <div class="brand"><span class="mark">FW</span><strong>Workload Planner</strong></div>
@@ -49,6 +52,7 @@
       <header class="top"><div><p id="context" class="eyebrow"></p><h1 id="heading" tabindex="-1"></h1></div><span id="today"></span></header>
       <p id="notice" role="status" hidden></p>
 
+      <!-- Administrator dashboard and quick workload summary. -->
       <section id="overview" class="page">
         <div id="stats" class="stats"></div>
         <div class="panel"><h2>Classes needing a substitute today</h2><div id="needs-cover"></div></div>
@@ -56,6 +60,7 @@
         <button type="button" class="secondary" data-page="leaves">Open leave &amp; substitutes</button>
       </section>
 
+      <!-- Administrator page for creating, editing and viewing faculty records. -->
       <section id="faculty" class="page">
         <form id="faculty-form" class="panel">
           <h2>Faculty record</h2>
@@ -77,6 +82,7 @@
         </div>
       </section>
 
+      <!-- Class allocation form and the list of saved allocations. -->
       <section id="allocations" class="page">
         <form id="allocations-form" class="panel">
           <h2>Class allocation</h2>
@@ -101,6 +107,7 @@
         <div class="panel"><h2>Recorded allocations</h2><div id="allocation-list"></div></div>
       </section>
 
+      <!-- Timetable filters and the generated weekly class schedule. -->
       <section id="timetable" class="page">
         <div class="panel">
           <div class="fields filters">
@@ -113,6 +120,7 @@
         </div>
       </section>
 
+      <!-- Leave review area, substitute assignment and availability checker. -->
       <section id="leaves" class="page">
         <div class="panel"><h2>Pending leave requests</h2><div id="pending"></div></div>
         <div id="review" class="panel" hidden></div>
@@ -128,6 +136,7 @@
         </div>
       </section>
 
+      <!-- Workload report for checking weekly lecture limits. -->
       <section id="reports" class="page">
         <div class="panel">
           <h2>Faculty workload summary</h2>
@@ -142,6 +151,7 @@
         </div>
       </section>
 
+      <!-- Teacher's personal profile and timetable dashboard. -->
       <section id="personal" class="page">
         <div class="panel" id="profile"></div>
         <div class="panel">
@@ -150,6 +160,7 @@
         </div>
       </section>
 
+      <!-- Teacher-specific weekly workload statistics. -->
       <section id="workload" class="page">
         <div class="panel">
           <label class="filter">Week containing <input id="workload-date" type="date"></label>
@@ -158,6 +169,7 @@
         </div>
       </section>
 
+      <!-- Teacher leave-request form and request history. -->
       <section id="requests" class="page">
         <form id="leave-form" class="panel">
           <h2>Request leave</h2>

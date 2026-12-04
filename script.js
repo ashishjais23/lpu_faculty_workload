@@ -1,3 +1,4 @@
+// Shared timetable configuration and application state.
 const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const periods = ["09:20", "10:10", "11:00", "11:50", "12:40", "13:30", "14:20", "15:10", "16:00"];
 const rooms = [];
@@ -16,6 +17,7 @@ const element = id => document.getElementById(id);
 let user = null;
 let reviewId = null;
 
+// Creates the initial demo data when the browser has no saved records yet.
 function sampleData() {
   const cs = "Computer Science";
   const it = "Information Technology";
@@ -85,6 +87,7 @@ try {
   element("login-error").textContent = "Saved data could not be loaded. The sample records are available.";
 }
 
+// Browser storage and small utility helpers used throughout the application.
 function save(message) {
   try {
     localStorage.setItem(storageKey, JSON.stringify(data));
@@ -230,6 +233,7 @@ function suggestions(item, date) {
   return available;
 }
 
+// Timetable, workload and leave-calculation helpers.
 function classRows(items, teacherView = false) {
   return items.map(item => {
     const original = escape(teacher(item.teacher).name);
@@ -250,6 +254,7 @@ function classTable(items, personal = false, caption = "") {
   return table(headers, classRows(items, personal), caption);
 }
 
+// UI rendering functions: convert the current data into dashboard content.
 function renderWeek(personal = false) {
   const selected = element(personal ? "teacher-week" : "week-date").value || dateKey();
   const start = monday(selected);
@@ -442,6 +447,7 @@ function renderLeaves() {
   renderAvailable();
 }
 
+// Leave-request workflow: validate, assign substitutes and protect linked records.
 function submitLeave(form) {
   const values = new FormData(form);
   const date = values.get("date");
@@ -506,6 +512,7 @@ function freeRooms(record) {
     item.key !== record.key && sameSlot(item, record) && normalize(item.room) === normalize(room)));
 }
 
+// Allocation form logic: only offer rooms that are free in the chosen time slot.
 function updateAllocationChoices() {
   const form = element("allocations-form");
   const fields = form.elements;
@@ -596,6 +603,7 @@ function manageRecord(button) {
   renderAdmin();
 }
 
+// Login, navigation and page visibility controls.
 function showPage(id) {
   const pages = user.admin ? adminPages : teacherPages;
   if (!pages[id]) return;
@@ -645,6 +653,7 @@ function login(event) {
   showPage(user.admin ? "overview" : "personal");
 }
 
+// Populate shared select boxes, then attach event handlers after the HTML is ready.
 for (const select of document.querySelectorAll(".semesters")) {
   select.innerHTML = choices(semesters.map(item => [item, "Semester " + item]));
 }

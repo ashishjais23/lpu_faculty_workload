@@ -1,3 +1,4 @@
+/* Reusable project colours: changing one value updates the full interface. */
 :root {
   --navy: #122441;
   --blue: #2457bc;
@@ -7,6 +8,7 @@
   --red: #a0303a;
 }
 
+/* Global reset and default typography. */
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body {
@@ -20,6 +22,7 @@ h1, h2, h3, p { margin: 0 0 12px; }
 h1 { font-size: clamp(1.65rem, 4vw, 2.35rem); line-height: 1.15; }
 h2 { font-size: 1.2rem; }
 h3 { font-size: 1rem; }
+/* Shared controls keep forms visually consistent and keyboard accessible. */
 button, input, select, textarea { font: inherit; }
 button {
   border: 1px solid transparent;
@@ -62,6 +65,7 @@ fieldset { border: 1px solid var(--line); border-radius: 8px; margin: 14px 0; }
 }
 .error { color: var(--red); }
 
+/* Two-column login screen: project introduction on the left, form on the right. */
 .login {
   width: min(970px, calc(100% - 32px));
   min-height: 100vh;
@@ -101,6 +105,7 @@ fieldset { border: 1px solid var(--line); border-radius: 8px; margin: 14px 0; }
   font-weight: 800;
 }
 
+/* Application dashboard layout with a fixed sidebar and flexible workspace. */
 #app { display: grid; grid-template-columns: 225px minmax(0, 1fr); min-height: 100vh; }
 aside {
   position: sticky;
@@ -124,6 +129,7 @@ nav button[aria-current="page"] { background: #284878; color: white; }
 .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
 .top p, .top h1 { margin-bottom: 5px; }
 #today { color: var(--muted); font-size: .88rem; }
+/* Auto-fitting grids for dashboard cards and responsive form fields. */
 .stats, .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr)); gap: 12px; }
 .panel, .stat {
   margin-bottom: 16px;
@@ -138,6 +144,7 @@ nav button[aria-current="page"] { background: #284878; color: white; }
 .filters, .filter { margin-bottom: 14px; }
 .filter { max-width: 260px; }
 .actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+/* Keep wide tables usable on narrow screens by allowing horizontal scrolling. */
 .table-wrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; text-align: left; font-size: .9rem; }
 caption { text-align: left; padding: 8px 0; font-weight: 700; }
@@ -164,6 +171,7 @@ td button { margin: 0 4px 4px 0; }
 #leave-form > label { max-width: 520px; margin-bottom: 12px; }
 #review label { margin: 12px 0; max-width: 650px; }
 
+/* Mobile layout: stack the desktop columns and simplify sidebar navigation. */
 @media (max-width: 760px) {
   .login, #app { grid-template-columns: 1fr; }
   .intro { border-radius: 18px 18px 0 0; }
@@ -175,6 +183,7 @@ td button { margin: 0 4px 4px 0; }
   .top { align-items: start; flex-direction: column; }
 }
 
+/* Persistent course and project information at the bottom of the page. */
 .site-footer {
   padding: 14px 20px;
   border-top: 3px solid var(--blue);
