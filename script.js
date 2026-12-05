@@ -1,3 +1,23 @@
+/*
+  VIVA QUICK JAVASCRIPT GUIDE — these comments do not change the program.
+  const creates a value that is not reassigned; let creates a value that can change later.
+  Arrays [] store ordered lists, for example days, periods and faculty records.
+  Objects {} store named properties, for example a faculty member's id, name and department.
+  for / for...of loops repeat logic for every required item.
+  function groups reusable logic; an arrow function uses the shorter syntax: item => result.
+  document.getElementById() and querySelectorAll() select HTML elements through the DOM.
+  innerHTML adds generated HTML; textContent safely writes only plain text.
+  addEventListener() waits for browser events such as click, submit, input and change.
+  event.preventDefault() stops a form from reloading the page before JavaScript validates it.
+  FormData reads values entered in a form.
+  map() transforms items; filter() keeps matching items; find() returns one matching item;
+  some() checks whether any item matches; includes() checks whether a value exists.
+  localStorage saves small key-value demo data in the browser after refresh; JSON converts
+  JavaScript objects to/from storage text.
+  Date is used for timetable weeks, leave dates and today's displayed date.
+  if/else checks conditions, for example valid login, available room or eligible substitute.
+  The code is frontend demo logic; a real production version would also use a secure backend/database.
+*/
 // Shared timetable configuration and application state.
 const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const periods = ["09:20", "10:10", "11:00", "11:50", "12:40", "13:30", "14:20", "15:10", "16:00"];

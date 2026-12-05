@@ -1,4 +1,27 @@
 /* Reusable project colours: changing one value updates the full interface. */
+/*
+  VIVA QUICK CSS GUIDE — these comments do not affect the webpage.
+  :root        Stores global CSS variables. A variable such as --blue is reused with var(--blue).
+  *            Universal selector: applies a rule to every element.
+  tag selector  Targets an HTML tag, for example button, input, table or aside.
+  .class        Reusable selector for many elements, for example .panel or .stats.
+  #id           Unique selector for one element, for example #app or #workspace.
+  [attribute]   Targets an element using an attribute, for example [hidden].
+  :hover        Applies style when the pointer is over an element.
+  :focus-visible Shows keyboard focus so the website is accessible.
+
+  display: grid creates row-and-column layouts; used for login, dashboard cards and form fields.
+  display: flex aligns items in one direction; used for buttons, headers and sidebar content.
+  gap adds space between Grid/Flex children without separate margins.
+  margin is outer space; padding is inner space inside an element.
+  border and border-radius create card boundaries and rounded corners.
+  width/min-width/max-width control responsive sizing.
+  min() and clamp() choose safe responsive sizes between a minimum and maximum.
+  var(--name) reads a reusable CSS variable; calc() performs a CSS size calculation.
+  position: sticky keeps the sidebar visible while the workspace scrolls.
+  overflow-x: auto lets a wide table scroll horizontally on a small screen.
+  @media applies different CSS for a screen-size condition; here it creates the mobile layout.
+*/
 :root {
   --navy: #122441;
   --blue: #2457bc;
